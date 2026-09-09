@@ -592,8 +592,8 @@ Return ONLY the corrected, valid BioScript statements:"""
             error=last_error
         )
 
-    def compile_and_execute(self, repair_result: RepairResult) -> bool:
-        """Takes a verified RepairResult and runs it through IR -> Codegen -> Executor."""
+    def compile_and_execute(self, repair_result: RepairResult, target: str = "python") -> bool:
+        """Takes a verified RepairResult and runs it through IR -> Codegen (Python and/or Lab)."""
         if not repair_result.success or repair_result.ast is None:
             print("Cannot execute: BioScript code is not cleanly verified.")
             return False
@@ -605,14 +605,24 @@ Return ONLY the corrected, valid BioScript statements:"""
         ir.generate(ast)
         ir.display()
 
-        print("\n--- Phase 5: Python Code Generation ---")
-        generator = CodeGenerator()
-        generator.generate(ast)
-        generator.save()
+        if target in ("python", "both"):
+            print("\n--- Phase 5: Python Code Generation ---")
+            generator = CodeGenerator()
+            generator.generate(ast)
+            generator.save()
 
-        print("\n--- Phase 6: Runtime Execution ---")
-        executor = Executor()
-        executor.execute()
+            print("\n--- Phase 6: Runtime Execution ---")
+            executor = Executor()
+            executor.execute()
+
+        if target in ("lab", "both"):
+            from lab_codegen import LabCodeGenerator
+            print("\n--- Physical Backend: Lab-Automation Codegen ---")
+            lab_gen = LabCodeGenerator()
+            lab_gen.generate(ast)
+            lab_gen.display()
+            lab_gen.save()
+
         return True
 
 
