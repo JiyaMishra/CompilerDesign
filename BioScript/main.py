@@ -67,12 +67,36 @@ def compile_bioscript(filename):
 
 if __name__ == "__main__":
 
-    if len(sys.argv) != 2:
-
+    if len(sys.argv) < 2:
         print("Usage:")
-
-        print("python main.py examples/sample.bio")
-
+        print("  python main.py examples/sample.bio")
+        print("  python main.py --prompt \"get the reverse complement of this gene and check its GC content\"")
+        print("  python main.py --interactive")
         sys.exit(1)
 
-    compile_bioscript(sys.argv[1])
+    if sys.argv[1] in ("--prompt", "-p"):
+        prompt_text = " ".join(sys.argv[2:]) if len(sys.argv) > 2 else input("Enter biological request: ")
+        from auto_repair import AutoRepairEngine
+        engine = AutoRepairEngine()
+        result = engine.generate_and_repair(prompt_text)
+        if result.success:
+            engine.compile_and_execute(result)
+        else:
+            sys.exit(1)
+    elif sys.argv[1] in ("--interactive", "-i"):
+        from auto_repair import AutoRepairEngine
+        engine = AutoRepairEngine()
+        print("\nBioScript Natural Language Interface (Interactive)")
+        print("Type 'exit' or 'quit' to quit.\n")
+        while True:
+            try:
+                user_req = input("BioScript> ").strip()
+                if not user_req or user_req.lower() in ("exit", "quit"):
+                    break
+                res = engine.generate_and_repair(user_req)
+                if res.success:
+                    engine.compile_and_execute(res)
+            except (KeyboardInterrupt, EOFError):
+                break
+    else:
+        compile_bioscript(sys.argv[1])
