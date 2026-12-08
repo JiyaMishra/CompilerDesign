@@ -1,0 +1,23 @@
+
+# Local secrets and scratch runs
+.env
+.env.*
+venv/
+**/aborted_*/
+**/mock_dry_run/
+*.docx
+*.pdf
+
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+

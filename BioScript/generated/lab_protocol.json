@@ -82,30 +82,9 @@
       "sequence": null,
       "current_volume_ul": 30.0,
       "max_volume_ul": 200.0
-    },
-    "A4": {
-      "variable": "rev",
-      "bio_type": "DNA",
-      "sequence": null,
-      "current_volume_ul": 0.0,
-      "max_volume_ul": 200.0
-    },
-    "A5": {
-      "variable": "comp",
-      "bio_type": "DNA",
-      "sequence": null,
-      "current_volume_ul": 25.0,
-      "max_volume_ul": 200.0
-    },
-    "A6": {
-      "variable": "gcvalue",
-      "bio_type": "FLOAT",
-      "sequence": null,
-      "current_volume_ul": 0.0,
-      "max_volume_ul": 200.0
     }
   },
-  "total_physical_steps": 40,
+  "total_physical_steps": 18,
   "steps": [
     {
       "step": 1,
@@ -185,11 +164,11 @@
       "step": 11,
       "operation": "TRANSFER",
       "source_slot": 1,
-      "source_well": "A1",
+      "source_well": "A2",
       "target_slot": 1,
       "target_well": "A3",
       "volume_ul": 10.0,
-      "description": "Transfer 10 uL transcript 'dna' (Well A1) to protein synthesis Well A3"
+      "description": "Transfer 10 uL transcript 'rna' (Well A2) to protein synthesis Well A3"
     },
     {
       "step": 12,
@@ -236,202 +215,12 @@
     },
     {
       "step": 18,
-      "operation": "PICK_UP_TIP",
-      "tip_slot": 3,
-      "tip_well": "A5"
-    },
-    {
-      "step": 19,
-      "operation": "TRANSFER",
-      "source_slot": 1,
-      "source_well": "A1",
-      "target_slot": 1,
-      "target_well": "A4",
-      "volume_ul": 10.0,
-      "description": "Transfer 10 uL sample 'dna' (Well A1) for reverse strand generation into Well A4"
-    },
-    {
-      "step": 20,
-      "operation": "DROP_TIP",
-      "waste_slot": 12
-    },
-    {
-      "step": 21,
-      "operation": "PICK_UP_TIP",
-      "tip_slot": 3,
-      "tip_well": "A6"
-    },
-    {
-      "step": 22,
-      "operation": "TRANSFER",
-      "source_slot": 1,
-      "source_well": "A1",
-      "target_slot": 1,
-      "target_well": "A5",
-      "volume_ul": 10.0,
-      "description": "Aliquot 10 uL template 'dna' to Well A5 for complement synthesis"
-    },
-    {
-      "step": 23,
-      "operation": "DROP_TIP",
-      "waste_slot": 12
-    },
-    {
-      "step": 24,
-      "operation": "PICK_UP_TIP",
-      "tip_slot": 3,
-      "tip_well": "A7"
-    },
-    {
-      "step": 25,
-      "operation": "TRANSFER",
-      "source_slot": 2,
-      "source_well": "A3",
-      "target_slot": 1,
-      "target_well": "A5",
-      "volume_ul": 15.0,
-      "description": "Add 15 uL PCR Extension Mix from Tube A3 to Well A5"
-    },
-    {
-      "step": 26,
-      "operation": "MIX",
-      "target_slot": 1,
-      "target_well": "A5",
-      "volume_ul": 18.0,
-      "repetitions": 3,
-      "description": "Mix extension reaction in Well A5"
-    },
-    {
-      "step": 27,
-      "operation": "DROP_TIP",
-      "waste_slot": 12
-    },
-    {
-      "step": 28,
-      "operation": "THERMOCYCLE",
-      "module_slot": 7,
-      "cycles": [
-        {
-          "temperature_c": 95.0,
-          "duration_s": 30,
-          "step": "denature"
-        },
-        {
-          "temperature_c": 55.0,
-          "duration_s": 30,
-          "step": "anneal"
-        },
-        {
-          "temperature_c": 72.0,
-          "duration_s": 60,
-          "step": "extend"
-        }
-      ],
-      "total_cycles": 30,
-      "description": "Run 30-cycle PCR extension protocol to synthesize antiparallel complement 'comp'"
-    },
-    {
-      "step": 29,
-      "operation": "PICK_UP_TIP",
-      "tip_slot": 3,
-      "tip_well": "A8"
-    },
-    {
-      "step": 30,
-      "operation": "TRANSFER",
-      "source_slot": 1,
-      "source_well": "A1",
-      "target_slot": 4,
-      "target_well": "A1",
-      "volume_ul": 5.0,
-      "description": "Transfer 5 uL aliquot of 'dna' to Optical Plate (Slot 4: Well A1)"
-    },
-    {
-      "step": 31,
-      "operation": "TRANSFER",
-      "source_slot": 2,
-      "source_well": "A4",
-      "target_slot": 4,
-      "target_well": "A1",
-      "volume_ul": 45.0,
-      "description": "Add 45 uL nuclease-free diluent to optical measurement well"
-    },
-    {
-      "step": 32,
-      "operation": "MIX",
-      "target_slot": 4,
-      "target_well": "A1",
-      "volume_ul": 30.0,
-      "repetitions": 3,
-      "description": "Mix sample and diluent for optical measurement"
-    },
-    {
-      "step": 33,
-      "operation": "DROP_TIP",
-      "waste_slot": 12
-    },
-    {
-      "step": 34,
-      "operation": "OPTICAL_READ",
-      "plate_slot": 4,
-      "well": "A1",
-      "measurement": "absorbance_260nm_and_thermal_melt",
-      "result_variable": "gcvalue",
-      "description": "Perform UV absorbance (A260) and thermal melting assay to measure GC content for 'gcvalue'"
-    },
-    {
-      "step": 35,
-      "operation": "MEASURE_AND_LOG",
-      "plate_slot": 1,
-      "well": "A1",
-      "variable": "dna",
-      "bio_type": "DNA",
-      "description": "Measure and archive sample 'dna' (DNA) in Well A1 to LIMS"
-    },
-    {
-      "step": 36,
-      "operation": "MEASURE_AND_LOG",
-      "plate_slot": 1,
-      "well": "A2",
-      "variable": "rna",
-      "bio_type": "RNA",
-      "description": "Measure and archive sample 'rna' (RNA) in Well A2 to LIMS"
-    },
-    {
-      "step": 37,
       "operation": "MEASURE_AND_LOG",
       "plate_slot": 1,
       "well": "A3",
       "variable": "protein",
       "bio_type": "PROTEIN",
       "description": "Measure and archive sample 'protein' (PROTEIN) in Well A3 to LIMS"
-    },
-    {
-      "step": 38,
-      "operation": "MEASURE_AND_LOG",
-      "plate_slot": 1,
-      "well": "A4",
-      "variable": "rev",
-      "bio_type": "DNA",
-      "description": "Measure and archive sample 'rev' (DNA) in Well A4 to LIMS"
-    },
-    {
-      "step": 39,
-      "operation": "MEASURE_AND_LOG",
-      "plate_slot": 1,
-      "well": "A5",
-      "variable": "comp",
-      "bio_type": "DNA",
-      "description": "Measure and archive sample 'comp' (DNA) in Well A5 to LIMS"
-    },
-    {
-      "step": 40,
-      "operation": "MEASURE_AND_LOG",
-      "plate_slot": 1,
-      "well": "A6",
-      "variable": "gcvalue",
-      "bio_type": "FLOAT",
-      "description": "Measure and archive sample 'gcvalue' (FLOAT) in Well A6 to LIMS"
     }
   ]
 }

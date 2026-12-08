@@ -54,8 +54,8 @@ def run(protocol: protocol_api.ProtocolContext):
     # Step 10: PICK_UP_TIP - 
     p300.pick_up_tip()
 
-    # Step 11: TRANSFER - Transfer 10 uL transcript 'dna' (Well A1) to protein synthesis Well A3
-    p300.aspirate(10.0, reaction_plate['A1'])
+    # Step 11: TRANSFER - Transfer 10 uL transcript 'rna' (Well A2) to protein synthesis Well A3
+    p300.aspirate(10.0, reaction_plate['A2'])
     p300.dispense(10.0, reaction_plate['A3'])
 
     # Step 12: DROP_TIP - 
@@ -78,86 +78,7 @@ def run(protocol: protocol_api.ProtocolContext):
     thermocycler.set_block_temperature(30.0)
     protocol.delay(seconds=14400)
 
-    # Step 18: PICK_UP_TIP - 
-    p300.pick_up_tip()
-
-    # Step 19: TRANSFER - Transfer 10 uL sample 'dna' (Well A1) for reverse strand generation into Well A4
-    p300.aspirate(10.0, reaction_plate['A1'])
-    p300.dispense(10.0, reaction_plate['A4'])
-
-    # Step 20: DROP_TIP - 
-    p300.drop_tip()
-
-    # Step 21: PICK_UP_TIP - 
-    p300.pick_up_tip()
-
-    # Step 22: TRANSFER - Aliquot 10 uL template 'dna' to Well A5 for complement synthesis
-    p300.aspirate(10.0, reaction_plate['A1'])
-    p300.dispense(10.0, reaction_plate['A5'])
-
-    # Step 23: DROP_TIP - 
-    p300.drop_tip()
-
-    # Step 24: PICK_UP_TIP - 
-    p300.pick_up_tip()
-
-    # Step 25: TRANSFER - Add 15 uL PCR Extension Mix from Tube A3 to Well A5
-    p300.aspirate(15.0, reagent_rack['A3'])
-    p300.dispense(15.0, reaction_plate['A5'])
-
-    # Step 26: MIX - Mix extension reaction in Well A5
-    p300.mix(3, 18.0, reaction_plate['A5'])
-
-    # Step 27: DROP_TIP - 
-    p300.drop_tip()
-
-    # Step 28: THERMOCYCLE - Run 30-cycle PCR extension protocol to synthesize antiparallel complement 'comp'
-    # Thermocycle profile: 30 cycles
-    thermocycler.execute_profile(
-        steps=[
-            {'temperature': 95.0, 'hold_time_seconds': 30},
-            {'temperature': 55.0, 'hold_time_seconds': 30},
-            {'temperature': 72.0, 'hold_time_seconds': 60},
-        ],
-        repetitions=30
-    )
-
-    # Step 29: PICK_UP_TIP - 
-    p300.pick_up_tip()
-
-    # Step 30: TRANSFER - Transfer 5 uL aliquot of 'dna' to Optical Plate (Slot 4: Well A1)
-    p300.aspirate(5.0, reaction_plate['A1'])
-    p300.dispense(5.0, optical_plate['A1'])
-
-    # Step 31: TRANSFER - Add 45 uL nuclease-free diluent to optical measurement well
-    p300.aspirate(45.0, reagent_rack['A4'])
-    p300.dispense(45.0, optical_plate['A1'])
-
-    # Step 32: MIX - Mix sample and diluent for optical measurement
-    p300.mix(3, 30.0, optical_plate['A1'])
-
-    # Step 33: DROP_TIP - 
-    p300.drop_tip()
-
-    # Step 34: OPTICAL_READ - Perform UV absorbance (A260) and thermal melting assay to measure GC content for 'gcvalue'
-    protocol.comment('READOUT: Perform UV absorbance (A260) and thermal melting assay to measure GC content for 'gcvalue'')
-
-    # Step 35: MEASURE_AND_LOG - Measure and archive sample 'dna' (DNA) in Well A1 to LIMS
-    protocol.comment('READOUT: Measure and archive sample 'dna' (DNA) in Well A1 to LIMS')
-
-    # Step 36: MEASURE_AND_LOG - Measure and archive sample 'rna' (RNA) in Well A2 to LIMS
-    protocol.comment('READOUT: Measure and archive sample 'rna' (RNA) in Well A2 to LIMS')
-
-    # Step 37: MEASURE_AND_LOG - Measure and archive sample 'protein' (PROTEIN) in Well A3 to LIMS
+    # Step 18: MEASURE_AND_LOG - Measure and archive sample 'protein' (PROTEIN) in Well A3 to LIMS
     protocol.comment('READOUT: Measure and archive sample 'protein' (PROTEIN) in Well A3 to LIMS')
-
-    # Step 38: MEASURE_AND_LOG - Measure and archive sample 'rev' (DNA) in Well A4 to LIMS
-    protocol.comment('READOUT: Measure and archive sample 'rev' (DNA) in Well A4 to LIMS')
-
-    # Step 39: MEASURE_AND_LOG - Measure and archive sample 'comp' (DNA) in Well A5 to LIMS
-    protocol.comment('READOUT: Measure and archive sample 'comp' (DNA) in Well A5 to LIMS')
-
-    # Step 40: MEASURE_AND_LOG - Measure and archive sample 'gcvalue' (FLOAT) in Well A6 to LIMS
-    protocol.comment('READOUT: Measure and archive sample 'gcvalue' (FLOAT) in Well A6 to LIMS')
 
     protocol.comment('--- BioScript Lab Protocol Execution Completed ---')

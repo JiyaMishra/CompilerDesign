@@ -355,11 +355,100 @@ Every stage of that transformation — tokens, AST, symbol table, IR — is insp
 
 ---
 
+## LLM-in-the-Loop Auto-Repair (Closed-Loop Compiler Architecture)
+
+BioScript features a closed-loop **compiler-in-the-loop auto-repair** system (`auto_repair.py`). Users can describe genomic workflows in plain English, and the system translates the prompt into verified, executable BioScript.
+
+### The Patent Novelty: The Closed-Loop Feedback Mechanism
+Naive LLM code generation regularly fails due to syntax hallucinations, undeclared variables, or biological domain violations (such as translating antiparallel 3'->5' strands, invalid triplet reading frames, or attempting nucleotide operations on polypeptides).
+
+Rather than exposing raw compiler errors to the user or trusting unverified LLM output, BioScript establishes a closed-loop architecture:
+
+```
+      User Natural Language Request
+                   │
+                   ▼
+       ┌───────────────────────┐
+       │ LLM Proposes BioScript │◄─────────────────────┐
+       └───────────┬───────────┘                      │
+                   │                                  │
+                   ▼                                  │
+       ┌───────────────────────┐                      │
+       │   PLY Lexer & Parser  │                      │
+       └───────────┬───────────┘                      │
+                   │ [Syntax Valid]                   │
+                   ▼                                  │
+       ┌───────────────────────┐                      │ [Compiler Error
+       │   Semantic Analyzer   │                      │  Diagnostic Feedback]
+       │ (Biological Invariants│                      │
+       │   & Type System)      │                      │
+       └───────────┬───────────┘                      │
+                   │                                  │
+             [Clean AST?]                             │
+             /          \                             │
+         (Yes)          (No: BiologicalTypeError,    │
+           │                 SyntaxError, Undeclared) │
+           ▼                     └────────────────────┘
+   IR → Codegen → Execute
+   (Verified Correct Result)
+```
+
+1. **Grammar-Constrained Prompting**: The LLM is guided by BioScript's explicit grammar and biological invariant rules.
+2. **Deterministic Compiler Verification**: Proposed candidate code is subjected to the full compiler frontend:
+   - PLY Lexer & Parser: Catches syntax errors and ill-formed statements.
+   - Semantic Analyzer: Enforces Central Dogma rules, antiparallel strand polarity (3'->5' vs 5'->3'), codon frame divisibility, and symbol table scope.
+3. **Automated Diagnostic Feedback**: If a failure occurs, the compiler generates a structured repair payload (faulting stage, exception type, line diagnostic, and offending code) and feeds it back into the LLM.
+4. **Self-Healing Iteration**: The LLM repairs the code iteratively until the program compiles cleanly or the retry budget is reached. The user only sees verified, working results.
+
+### Using Auto-Repair
+
+```bash
+# Natural language execution
+python main.py --prompt "get the reverse complement of this gene and check its GC content"
+
+# Interactive session
+python main.py --interactive
+```
+
+---
+
+## Physical Lab-Automation Backend (Liquid-Handling Codegen)
+
+BioScript includes a physical machine-facing backend (`lab_codegen.py`) that compiles BioScript IR directly into robotic lab-automation instructions:
+- **Structured Lab Protocol JSON** (`generated/lab_protocol.json`): Autoprotocol/liquid-handling schema recording deck layouts, well plate maps, pipetting transfer volumes, incubation conditions, and assay reads.
+- **Opentrons OT-2 Robot Script** (`generated/opentrons_protocol.py`): Executable Python script targeting Opentrons automated pipetting robots.
+
+### Why This Matters for Patent Eligibility (35 U.S.C. § 101)
+Patent offices routinely scrutinize software-only inventions as ineligible "abstract ideas" under the *Alice* framework. By compiling high-level genomic DSL statements into physical machine actions:
+1. **Concrete Physical Well Allocation**: Synthesized oligonucleotides and reagents are assigned to physical 96-well reaction microplates and tuberacks (`Plate1:A1`, `Plate1:A2`).
+2. **Volumetric Liquid Handling**: Emits physical aspirate, dispense, and mixing steps in microliters ($\mu\text{L}$) for robotic arms.
+3. **Physical Incubation & Thermocycling**: Directs real-world temperature control (e.g. 37°C for in-vitro transcription, 30°C for cell-free translation, 30-cycle PCR profiles for antiparallel complement synthesis).
+4. **Physical Optical Assays**: Schedules UV absorbance reads (A260) on spectrophotometer plates for GC content measurement.
+
+This establishes that BioScript produces a **concrete physical/machine transformation in the physical world**, not merely abstract on-screen computation.
+
+### Using the Lab-Automation Backend
+
+```bash
+# Compile to physical lab protocol:
+python main.py examples/sample.bio --target lab
+
+# Compile to BOTH Python execution and physical lab protocol:
+python main.py examples/sample.bio --target both
+
+# Use with LLM plain-English prompts:
+python main.py --prompt "transcribe dna to rna and translate to protein" --target both
+```
+
+---
+
 ## What's already working
 
 - A complete custom DSL for genomic sequence analysis
 - A full compiler pipeline: lexer → parser → AST → semantic analysis → symbol table → IR → codegen
-- Semantic validation with clear error messages
+- Biological Type System enforcing Central Dogma and antiparallel strand polarity
+- LLM-in-the-loop auto-repair closed loop for plain-English synthesis
+- Physical Lab-Automation Backend emitting liquid-handling protocols (JSON) and Opentrons robot scripts
 - FASTA file loading
 - DNA/RNA/protein sequence operations
 - GC content analysis
@@ -385,7 +474,18 @@ Every stage of that transformation — tokens, AST, symbol table, IR — is insp
 git clone <your-repo-url>
 cd BioScript
 pip install -r requirements.txt
+
+# Run a BioScript file directly (Python backend):
 python main.py examples/sample.bio
+
+# Run with physical lab-automation target:
+python main.py examples/sample.bio --target both
+
+# Run with plain English via the LLM auto-repair loop:
+python main.py --prompt "get the reverse complement of this gene and check its GC content"
+
+# Run all 39 compiler tests:
+pytest tests/
 ```
 
 The generated Python will land in `generated/output.py`, and the executor will run it and print your results straight to the terminal.
@@ -395,3 +495,4 @@ The generated Python will land in `generated/output.py`, and the executor will r
 ## Closing thought
 
 BioScript is small on purpose. It's not trying to be a production bioinformatics platform — it's trying to show, clearly and completely, what happens between "a person writes a line of code" and "a computer does the thing." Biology just happened to be an interesting domain to point a compiler at.
+

@@ -1,0 +1,138 @@
+{
+  "seed": 2026,
+  "suite_size": 220,
+  "category_counts": {
+    "transcription_gc": 40,
+    "reverse_complement_gc": 50,
+    "cds_translation": 50,
+    "multi_step_pipeline": 40,
+    "no_start_codon": 20,
+    "no_stop_codon": 20
+  },
+  "cross_backend_agreement": {
+    "shared_ir_python_vs_direct_python": "220/220",
+    "shared_ir_ot2_vs_direct_ot2": "220/220",
+    "shared_ir_python_vs_ot2_symbolic": "220/220",
+    "direct_ast_python_vs_ot2_symbolic": "220/220",
+    "rosalind_oracle_agreement": "220/220"
+  },
+  "lowering_overhead_us": {
+    "repetitions_per_program": 3,
+    "total_measurements_per_path": 660,
+    "shared_ir_mean_us": 56.233,
+    "shared_ir_p95_us": 82.815,
+    "ir_gen_only_mean_us": 4.068,
+    "ir_gen_only_p95_us": 5.3,
+    "direct_ast_mean_us": 35.013,
+    "direct_ast_p95_us": 52.41,
+    "net_overhead_mean_us": 21.22,
+    "net_overhead_p95_us": 30.405,
+    "ir_gen_share_of_shared_ir_pct": 7.23,
+    "net_overhead_vs_direct_pct": 60.6
+  },
+  "lowering_loc": {
+    "shared_ir_components": {
+      "ir_generator_loc": 76,
+      "python_codegen_loc": 48,
+      "lab_codegen_loc": 312,
+      "total_loc": 436,
+      "single_ast_decoder_loc": 76
+    },
+    "direct_ast_components": {
+      "ast_direct_to_python_loc": 32,
+      "ast_direct_to_ot2_loc": 293,
+      "total_loc": 325,
+      "duplicated_ast_decoders": 2
+    }
+  },
+  "mutation_analysis": {
+    "total_mutants": 7,
+    "detected_mutants": 7,
+    "mutants": [
+      {
+        "mutant_id": "M1",
+        "name": "Transcription identity defect (T not converted to U)",
+        "architecture_scope": "Both (runtime/codegen)",
+        "channels": {
+          "py_vs_protocol": false,
+          "analyzer_vs_backend": true,
+          "rosalind": true,
+          "deck_manager": false
+        },
+        "detected": true
+      },
+      {
+        "mutant_id": "M2",
+        "name": "Complement base-pairing defect (non-Watson-Crick mapping)",
+        "architecture_scope": "Both (runtime/codegen)",
+        "channels": {
+          "py_vs_protocol": false,
+          "analyzer_vs_backend": false,
+          "rosalind": true,
+          "deck_manager": false
+        },
+        "detected": true
+      },
+      {
+        "mutant_id": "M3",
+        "name": "GC content formula defect (measures AT% instead of GC%)",
+        "architecture_scope": "Both (runtime/codegen)",
+        "channels": {
+          "py_vs_protocol": false,
+          "analyzer_vs_backend": false,
+          "rosalind": true,
+          "deck_manager": false
+        },
+        "detected": true
+      },
+      {
+        "mutant_id": "M4",
+        "name": "Strand polarity check bypassed (3'->5' translation accepted)",
+        "architecture_scope": "Semantic analyzer",
+        "channels": {
+          "py_vs_protocol": false,
+          "analyzer_vs_backend": true,
+          "rosalind": false,
+          "deck_manager": false
+        },
+        "detected": true
+      },
+      {
+        "mutant_id": "M5",
+        "name": "Reading-frame divisibility check bypassed (7 bp accepted)",
+        "architecture_scope": "Semantic analyzer",
+        "channels": {
+          "py_vs_protocol": false,
+          "analyzer_vs_backend": true,
+          "rosalind": false,
+          "deck_manager": false
+        },
+        "detected": true
+      },
+      {
+        "mutant_id": "M6",
+        "name": "OT-2 tip-hygiene / deck resource defect (missing DROP_TIP)",
+        "architecture_scope": "OT-2 backend / DeckManager",
+        "channels": {
+          "py_vs_protocol": false,
+          "analyzer_vs_backend": false,
+          "rosalind": false,
+          "deck_manager": true
+        },
+        "detected": true
+      },
+      {
+        "mutant_id": "M7",
+        "name": "AST-decoding divergence (Direct-AST OT-2 mis-lowers reverse as complement)",
+        "architecture_scope": "Direct-AST only (prevented by Shared-IR)",
+        "channels": {
+          "py_vs_protocol": true,
+          "analyzer_vs_backend": false,
+          "rosalind": false,
+          "deck_manager": false
+        },
+        "detected": true
+      }
+    ]
+  }
+}

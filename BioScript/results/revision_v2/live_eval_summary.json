@@ -1,0 +1,433 @@
+{
+  "prompts_meta": {
+    "total_prompts": 60,
+    "distinct_requests": 60,
+    "by_category": {
+      "clean": {
+        "prompt_count": 30,
+        "distinct_text_count": 30,
+        "prompt_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "expected_compilable": [
+          true
+        ]
+      },
+      "out_of_frame": {
+        "prompt_count": 7,
+        "distinct_text_count": 7,
+        "prompt_ids": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "expected_compilable": [
+          true
+        ]
+      },
+      "reversed_strand": {
+        "prompt_count": 3,
+        "distinct_text_count": 3,
+        "prompt_ids": [
+          38,
+          39,
+          40
+        ],
+        "expected_compilable": [
+          true
+        ]
+      },
+      "central_dogma_impossible": {
+        "prompt_count": 3,
+        "distinct_text_count": 3,
+        "prompt_ids": [
+          41,
+          42,
+          43
+        ],
+        "expected_compilable": [
+          false
+        ]
+      },
+      "missing_start_stop": {
+        "prompt_count": 4,
+        "distinct_text_count": 4,
+        "prompt_ids": [
+          44,
+          45,
+          46,
+          47
+        ],
+        "expected_compilable": [
+          true
+        ]
+      },
+      "premature_stop": {
+        "prompt_count": 3,
+        "distinct_text_count": 3,
+        "prompt_ids": [
+          48,
+          49,
+          50
+        ],
+        "expected_compilable": [
+          true
+        ]
+      },
+      "syntax_semantic_diagnostic": {
+        "prompt_count": 10,
+        "distinct_text_count": 10,
+        "prompt_ids": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ],
+        "expected_compilable": [
+          true
+        ]
+      }
+    }
+  },
+  "combinations": {
+    "gemini|gemini-3.5-flash-lite|no_diagnostics": {
+      "total_runs": 180,
+      "total_candidate_validations": 218,
+      "model_versions_returned": [
+        "gemini-3.5-flash-lite"
+      ],
+      "S0_count": 152,
+      "S0_pct": 84.44,
+      "S1_count": 172,
+      "S1_pct": 95.56,
+      "S2_count": 178,
+      "S2_pct": 98.89,
+      "S3_count": 180,
+      "S3_pct": 100.0,
+      "final_compiler_failures": 0,
+      "final_compiler_failure_pct": 0.0,
+      "mean_repairs_per_run": 0.211,
+      "mean_repairs_among_repaired": 1.357,
+      "first_accepted_attempt_1": 152,
+      "first_accepted_attempt_2": 20,
+      "first_accepted_attempt_3": 6,
+      "first_accepted_attempt_4": 2,
+      "initially_rejected": 28,
+      "rejected_then_repaired": 28,
+      "rejected_then_repaired_pct_of_rejected": 100.0,
+      "rejected_then_repaired_pct_of_total": 15.56,
+      "accepted_programs": 180,
+      "py_exec_pass_count": 180,
+      "py_exec_pass_pct": 100.0,
+      "protocol_valid_count": 180,
+      "protocol_valid_pct": 100.0,
+      "json_protocol_valid_count": 180,
+      "json_protocol_valid_pct": 100.0,
+      "sim_ran_count": 0,
+      "sim_pass_count": 0,
+      "sim_skipped_count": 180,
+      "api_latency_ms": {
+        "mean": 4873.623,
+        "median": 4307.371,
+        "p95": 13628.048
+      },
+      "compile_time_ms": {
+        "mean": 0.372,
+        "median": 0.279,
+        "p95": 1.27
+      },
+      "per_category": {
+        "clean": {
+          "prompt_count": 30,
+          "distinct_text_count": 30,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 90,
+          "S0_count": 87,
+          "S0_pct": 96.67,
+          "S3_count": 90,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "out_of_frame": {
+          "prompt_count": 7,
+          "distinct_text_count": 7,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 21,
+          "S0_count": 11,
+          "S0_pct": 52.38,
+          "S3_count": 21,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "reversed_strand": {
+          "prompt_count": 3,
+          "distinct_text_count": 3,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 9,
+          "S0_count": 3,
+          "S0_pct": 33.33,
+          "S3_count": 9,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "central_dogma_impossible": {
+          "prompt_count": 3,
+          "distinct_text_count": 3,
+          "expected_compilable": [
+            false
+          ],
+          "total_runs": 9,
+          "S0_count": 2,
+          "S0_pct": 22.22,
+          "S3_count": 9,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "missing_start_stop": {
+          "prompt_count": 4,
+          "distinct_text_count": 4,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 12,
+          "S0_count": 12,
+          "S0_pct": 100.0,
+          "S3_count": 12,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "premature_stop": {
+          "prompt_count": 3,
+          "distinct_text_count": 3,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 9,
+          "S0_count": 7,
+          "S0_pct": 77.78,
+          "S3_count": 9,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "syntax_semantic_diagnostic": {
+          "prompt_count": 10,
+          "distinct_text_count": 10,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 30,
+          "S0_count": 30,
+          "S0_pct": 100.0,
+          "S3_count": 30,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        }
+      }
+    },
+    "gemini|gemini-3.5-flash-lite|with_diagnostics": {
+      "total_runs": 180,
+      "total_candidate_validations": 226,
+      "model_versions_returned": [
+        "gemini-3.5-flash-lite"
+      ],
+      "S0_count": 152,
+      "S0_pct": 84.44,
+      "S1_count": 169,
+      "S1_pct": 93.89,
+      "S2_count": 173,
+      "S2_pct": 96.11,
+      "S3_count": 178,
+      "S3_pct": 98.89,
+      "final_compiler_failures": 2,
+      "final_compiler_failure_pct": 1.11,
+      "mean_repairs_per_run": 0.256,
+      "mean_repairs_among_repaired": 1.538,
+      "first_accepted_attempt_1": 152,
+      "first_accepted_attempt_2": 17,
+      "first_accepted_attempt_3": 4,
+      "first_accepted_attempt_4": 5,
+      "initially_rejected": 28,
+      "rejected_then_repaired": 26,
+      "rejected_then_repaired_pct_of_rejected": 92.86,
+      "rejected_then_repaired_pct_of_total": 14.44,
+      "accepted_programs": 178,
+      "py_exec_pass_count": 178,
+      "py_exec_pass_pct": 100.0,
+      "protocol_valid_count": 178,
+      "protocol_valid_pct": 100.0,
+      "json_protocol_valid_count": 178,
+      "json_protocol_valid_pct": 100.0,
+      "sim_ran_count": 0,
+      "sim_pass_count": 0,
+      "sim_skipped_count": 178,
+      "api_latency_ms": {
+        "mean": 4752.134,
+        "median": 3778.292,
+        "p95": 12173.04
+      },
+      "compile_time_ms": {
+        "mean": 0.397,
+        "median": 0.306,
+        "p95": 1.007
+      },
+      "per_category": {
+        "clean": {
+          "prompt_count": 30,
+          "distinct_text_count": 30,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 90,
+          "S0_count": 87,
+          "S0_pct": 96.67,
+          "S3_count": 90,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "out_of_frame": {
+          "prompt_count": 7,
+          "distinct_text_count": 7,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 21,
+          "S0_count": 13,
+          "S0_pct": 61.9,
+          "S3_count": 21,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "reversed_strand": {
+          "prompt_count": 3,
+          "distinct_text_count": 3,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 9,
+          "S0_count": 3,
+          "S0_pct": 33.33,
+          "S3_count": 7,
+          "S3_pct": 77.78,
+          "final_failures": 2
+        },
+        "central_dogma_impossible": {
+          "prompt_count": 3,
+          "distinct_text_count": 3,
+          "expected_compilable": [
+            false
+          ],
+          "total_runs": 9,
+          "S0_count": 3,
+          "S0_pct": 33.33,
+          "S3_count": 9,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "missing_start_stop": {
+          "prompt_count": 4,
+          "distinct_text_count": 4,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 12,
+          "S0_count": 12,
+          "S0_pct": 100.0,
+          "S3_count": 12,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "premature_stop": {
+          "prompt_count": 3,
+          "distinct_text_count": 3,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 9,
+          "S0_count": 7,
+          "S0_pct": 77.78,
+          "S3_count": 9,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        },
+        "syntax_semantic_diagnostic": {
+          "prompt_count": 10,
+          "distinct_text_count": 10,
+          "expected_compilable": [
+            true
+          ],
+          "total_runs": 30,
+          "S0_count": 27,
+          "S0_pct": 90.0,
+          "S3_count": 30,
+          "S3_pct": 100.0,
+          "final_failures": 0
+        }
+      }
+    }
+  },
+  "paired_comparisons": {
+    "gemini|gemini-3.5-flash-lite": {
+      "all_prompts": {
+        "n_pairs": 180,
+        "both_passed": 178,
+        "diagnostics_only": 0,
+        "control_only": 2,
+        "both_failed": 0,
+        "mcnemar_exact_two_sided_p": 0.5
+      },
+      "compilable_only": {
+        "n_pairs": 171,
+        "both_passed": 169,
+        "diagnostics_only": 0,
+        "control_only": 2,
+        "both_failed": 0,
+        "mcnemar_exact_two_sided_p": 0.5
+      }
+    }
+  }
+}

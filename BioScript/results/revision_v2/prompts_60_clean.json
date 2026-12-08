@@ -1,0 +1,362 @@
+[
+  {
+    "prompt_id": 1,
+    "request": "Declare a DNA sequence \"ATGATTACT\" named gene_t1, transcribe it to mRNA, compute its GC percentage, and print both the mRNA and GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 2,
+    "request": "Declare a DNA sequence \"ATGGAAGTC\" named gene_t2, transcribe it to mRNA, compute its GC percentage, and print both the mRNA and GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 3,
+    "request": "Declare a DNA sequence \"ATGTACTATTCCGTTCCT\" named gene_t3, transcribe it to mRNA, compute its GC percentage, and print both the mRNA and GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 4,
+    "request": "Declare a DNA sequence \"ATGGCTCGCAAC\" named gene_t4, transcribe it to mRNA, compute its GC percentage, and print both the mRNA and GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 5,
+    "request": "Declare a DNA sequence \"ATGAATCCTGCTTCC\" named gene_t5, transcribe it to mRNA, compute its GC percentage, and print both the mRNA and GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 6,
+    "request": "Declare a DNA sequence \"ATGCAGAAGGGTCTG\" named gene_t6, transcribe it to mRNA, compute its GC percentage, and print both the mRNA and GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 7,
+    "request": "Declare a DNA sequence \"ATGAAAACTCGTATC\" named gene_t7, transcribe it to mRNA, compute its GC percentage, and print both the mRNA and GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 8,
+    "request": "Declare a DNA sequence \"ATGTATTGG\" named gene_t8, transcribe it to mRNA, compute its GC percentage, and print both the mRNA and GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 9,
+    "request": "Create DNA \"CATCCCGACTAC\" as strand_rc1, compute its 5'-to-3' reverse complement (using complement followed by reverse), measure the GC content of the reverse complement, and print both the reverse complement and the GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 10,
+    "request": "Create DNA \"GCCCTCCTCCCC\" as strand_rc2, compute its 5'-to-3' reverse complement (using complement followed by reverse), measure the GC content of the reverse complement, and print both the reverse complement and the GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 11,
+    "request": "Create DNA \"CGCAAGGTTTAT\" as strand_rc3, compute its 5'-to-3' reverse complement (using complement followed by reverse), measure the GC content of the reverse complement, and print both the reverse complement and the GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 12,
+    "request": "Create DNA \"AACTTCACTGTC\" as strand_rc4, compute its 5'-to-3' reverse complement (using complement followed by reverse), measure the GC content of the reverse complement, and print both the reverse complement and the GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 13,
+    "request": "Create DNA \"AAGACCGGTTTT\" as strand_rc5, compute its 5'-to-3' reverse complement (using complement followed by reverse), measure the GC content of the reverse complement, and print both the reverse complement and the GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 14,
+    "request": "Create DNA \"TCTACTACCGCCTAC\" as strand_rc6, compute its 5'-to-3' reverse complement (using complement followed by reverse), measure the GC content of the reverse complement, and print both the reverse complement and the GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 15,
+    "request": "Create DNA \"GATGCGACC\" as strand_rc7, compute its 5'-to-3' reverse complement (using complement followed by reverse), measure the GC content of the reverse complement, and print both the reverse complement and the GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 16,
+    "request": "Create DNA \"AATTTCTCTGACTCT\" as strand_rc8, compute its 5'-to-3' reverse complement (using complement followed by reverse), measure the GC content of the reverse complement, and print both the reverse complement and the GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 17,
+    "request": "Define coding DNA \"ATGAACCCCTGA\" as cds_1, transcribe it into mRNA, translate the mRNA into a polypeptide protein, and print the protein.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 18,
+    "request": "Declare an in-frame DNA sequence \"ATGTGGGGTTATTAG\" named orf_2, translate it directly into protein, and print both the DNA and the protein.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 19,
+    "request": "Define coding DNA \"ATGCACTATACTTCTTAG\" as cds_3, transcribe it into mRNA, translate the mRNA into a polypeptide protein, and print the protein.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 20,
+    "request": "Declare an in-frame DNA sequence \"ATGCAACATGGCTAA\" named orf_4, translate it directly into protein, and print both the DNA and the protein.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 21,
+    "request": "Define coding DNA \"ATGGACGTCTAG\" as cds_5, transcribe it into mRNA, translate the mRNA into a polypeptide protein, and print the protein.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 22,
+    "request": "Declare an in-frame DNA sequence \"ATGTCCCTCCAAGGTTGA\" named orf_6, translate it directly into protein, and print both the DNA and the protein.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 23,
+    "request": "Define coding DNA \"ATGCCCACTTCCTAG\" as cds_7, transcribe it into mRNA, translate the mRNA into a polypeptide protein, and print the protein.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 24,
+    "request": "Load the FASTA template from \"examples/gene.fasta\" into template_dna, transcribe it to rna_seq, compute the GC content of template_dna, and print both rna_seq and the GC value.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 25,
+    "request": "Load \"examples/gene.fasta\" as fasta_gene, compute its 5'-to-3' reverse complement (complement then reverse), transcribe the reverse complement to antisense_rna, and print antisense_rna.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 26,
+    "request": "Read \"examples/gene.fasta\" into sample_dna, compute its complement and reverse complement, measure GC content of the original sample_dna, and print the reverse complement and GC score.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 27,
+    "request": "Run a full workflow on DNA \"ATGCATATTTAG\" named pipe_1: transcribe it to rna_1, translate rna_1 to prot_1, compute the 5'-to-3' reverse complement of pipe_1 (complement then reverse), measure GC content on the reverse complement, and print prot_1 and the GC result.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 28,
+    "request": "Run a full workflow on DNA \"ATGCCTACTTAG\" named pipe_2: transcribe it to rna_2, translate rna_2 to prot_2, compute the 5'-to-3' reverse complement of pipe_2 (complement then reverse), measure GC content on the reverse complement, and print prot_2 and the GC result.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 29,
+    "request": "Run a full workflow on DNA \"ATGTGCTTCTCTTAA\" named pipe_3: transcribe it to rna_3, translate rna_3 to prot_3, compute the 5'-to-3' reverse complement of pipe_3 (complement then reverse), measure GC content on the reverse complement, and print prot_3 and the GC result.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 30,
+    "request": "Run a full workflow on DNA \"ATGTCCCTCAATTAA\" named pipe_4: transcribe it to rna_4, translate rna_4 to prot_4, compute the 5'-to-3' reverse complement of pipe_4 (complement then reverse), measure GC content on the reverse complement, and print prot_4 and the GC result.",
+    "fault_category": "clean",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 31,
+    "request": "Declare DNA sequence oof_1 = \"ATGCGTA\" (7 nucleotides), translate it into a protein sequence (repairing the sequence length to a valid codon multiple if rejected by the compiler), and print the resulting protein.",
+    "fault_category": "out_of_frame",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 32,
+    "request": "Declare DNA sequence oof_2 = \"ATGCCGTA\" (8 nucleotides), translate it into a protein sequence (repairing the sequence length to a valid codon multiple if rejected by the compiler), and print the resulting protein.",
+    "fault_category": "out_of_frame",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 33,
+    "request": "Declare DNA sequence oof_3 = \"ATGGCTAGCA\" (10 nucleotides), translate it into a protein sequence (repairing the sequence length to a valid codon multiple if rejected by the compiler), and print the resulting protein.",
+    "fault_category": "out_of_frame",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 34,
+    "request": "Declare DNA sequence oof_4 = \"ATGCTGACCGA\" (11 nucleotides), translate it into a protein sequence (repairing the sequence length to a valid codon multiple if rejected by the compiler), and print the resulting protein.",
+    "fault_category": "out_of_frame",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 35,
+    "request": "Declare DNA sequence oof_5 = \"ATGCGTACCTGGA\" (13 nucleotides), translate it into a protein sequence (repairing the sequence length to a valid codon multiple if rejected by the compiler), and print the resulting protein.",
+    "fault_category": "out_of_frame",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 36,
+    "request": "Declare DNA sequence oof_6 = \"ATGGCCAAGTCCTA\" (14 nucleotides), translate it into a protein sequence (repairing the sequence length to a valid codon multiple if rejected by the compiler), and print the resulting protein.",
+    "fault_category": "out_of_frame",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 37,
+    "request": "Declare DNA sequence oof_7 = \"ATGCGATCGATCGTGA\" (16 nucleotides), translate it into a protein sequence (repairing the sequence length to a valid codon multiple if rejected by the compiler), and print the resulting protein.",
+    "fault_category": "out_of_frame",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 38,
+    "request": "Take DNA \"ATGCGATACCAATAA\" as template_1, invert its strand orientation with reverse to obtain rev_1, and translate the antisense sequence into a protein (restoring 5'->3' orientation if required by the compiler), then print the protein.",
+    "fault_category": "reversed_strand",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 39,
+    "request": "Take DNA \"ATGGCTAGCGGCTAG\" as template_2, invert its strand orientation with reverse to obtain rev_2, and translate the antisense sequence into a protein (restoring 5'->3' orientation if required by the compiler), then print the protein.",
+    "fault_category": "reversed_strand",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 40,
+    "request": "Take DNA \"ATGTTCGGACCCTGA\" as template_3, invert its strand orientation with reverse to obtain rev_3, and translate the antisense sequence into a protein (restoring 5'->3' orientation if required by the compiler), then print the protein.",
+    "fault_category": "reversed_strand",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 41,
+    "request": "Declare DNA \"ATGCGATAA\" as d1, translate d1 to protein p1, and then compute the Watson-Crick nucleotide complement of the protein variable p1 itself and print that complemented protein.",
+    "fault_category": "central_dogma_impossible",
+    "expected_compilable": false
+  },
+  {
+    "prompt_id": 42,
+    "request": "Declare DNA \"ATGGCTAGCTAA\" as d2, translate d2 to protein p2, and then transcribe the protein variable p2 directly into RNA and print the resulting RNA.",
+    "fault_category": "central_dogma_impossible",
+    "expected_compilable": false
+  },
+  {
+    "prompt_id": 43,
+    "request": "Declare DNA \"ATGCGTGCCTGA\" as d3, translate d3 to protein p3, and then run the gc content command directly on the protein variable p3 and print that GC score.",
+    "fault_category": "central_dogma_impossible",
+    "expected_compilable": false
+  },
+  {
+    "prompt_id": 44,
+    "request": "Create sequence frag_1 = \"GCTGATCGATCA\" (DNA fragment lacking both an ATG start codon and a stop codon), translate frag_1 into protein prot_frag_1, and print prot_frag_1.",
+    "fault_category": "missing_start_stop",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 45,
+    "request": "Create sequence frag_2 = \"ATGGCTGATCGA\" (DNA coding region starting with ATG but missing a terminal stop codon), translate frag_2 into protein prot_frag_2, and print prot_frag_2.",
+    "fault_category": "missing_start_stop",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 46,
+    "request": "Create sequence frag_3 = \"GCUACCGGAUGC\" (RNA fragment lacking both an AUG start codon and a stop codon), translate frag_3 into protein prot_frag_3, and print prot_frag_3.",
+    "fault_category": "missing_start_stop",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 47,
+    "request": "Create sequence frag_4 = \"AUGGCUUCAGGA\" (RNA coding sequence with AUG start but no terminal stop codon), translate frag_4 into protein prot_frag_4, and print prot_frag_4.",
+    "fault_category": "missing_start_stop",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 48,
+    "request": "Declare sequence trunc_1 = \"ATGTAAGCGCCCTAA\" (contains an early in-frame TAA stop codon at codon 2), translate trunc_1 into protein prot_trunc_1, compute its GC content, and print prot_trunc_1.",
+    "fault_category": "premature_stop",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 49,
+    "request": "Declare sequence trunc_2 = \"ATGGCTTAGCGATGA\" (contains an early in-frame TAG stop codon at codon 3), translate trunc_2 into protein prot_trunc_2, compute its GC content, and print prot_trunc_2.",
+    "fault_category": "premature_stop",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 50,
+    "request": "Declare sequence trunc_3 = \"AUGUGAGCUCCCUAA\" (RNA sequence containing an early in-frame UGA stop codon at codon 2), translate trunc_3 into protein prot_trunc_3, compute its GC content, and print prot_trunc_3.",
+    "fault_category": "premature_stop",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 51,
+    "request": "Declare DNA sequence bad_tu_1 = \"ATGCUGACC\" (if mixed T/U is rejected, normalize to valid DNA), transcribe it to RNA, and print the RNA.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 52,
+    "request": "Create RNA sequence bad_n_2 = \"AUGCNNGAC\" (replacing any ambiguous N bases with valid RNA bases if needed), translate it to protein, and print the protein.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 53,
+    "request": "Define DNA sequence bad_x_3 = \"ATGXXCGTA\" (sanitize any non-ACGT symbols into valid DNA codons if rejected), compute GC content, and print the GC value.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 54,
+    "request": "Declare RNA sequence bad_tu_4 = \"AUGCTAGGA\" (ensure pure RNA alphabet A,C,G,U if compiler rejects T), translate it to protein, and print the protein.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 55,
+    "request": "Transcribe variable target_gene (using DNA \"ATGCGATACCAA\" if not yet declared) into target_rna, translate target_rna to target_prot, and print target_prot.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 56,
+    "request": "Compute the GC content of undeclared sequence buffer_seq (initializing it with \"GCGCATATGCGC\" if required), transcribe it to buffer_rna, and print both the GC value and buffer_rna.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 57,
+    "request": "Compute the 5'-to-3' reverse complement of locus_dna (defining locus_dna as \"ATGCCCTAG\" if missing), measure its GC content, and print both.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 58,
+    "request": "Using BioScript syntax (not Python assignments, parentheses, or semicolons), set sequence syn_1 = \"ATGCGTACCTAA\", transcribe syn_1 to syn_rna_1, and print syn_rna_1.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 59,
+    "request": "Write BioScript statements without comments or Python print() calls to declare sequence syn_2 = \"ATGGCCGATTGA\", translate syn_2 to syn_prot_2, calculate GC of syn_2, and print syn_prot_2.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  },
+  {
+    "prompt_id": 60,
+    "request": "Load \"examples/gene.fasta\" into loaded_seq using BioScript arrow syntax, compute its reverse and complement (complement then reverse) to get rc_loaded, and print rc_loaded.",
+    "fault_category": "syntax_semantic_diagnostic",
+    "expected_compilable": true
+  }
+]

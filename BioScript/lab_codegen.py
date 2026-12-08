@@ -480,7 +480,7 @@ class LabCodeGenerator:
                 script_lines.append(f"        repetitions={cycles}")
                 script_lines.append("    )")
             elif op in ("OPTICAL_READ", "MEASURE_AND_LOG"):
-                script_lines.append(f"    protocol.comment('READOUT: {desc}')")
+                script_lines.append(f"    protocol.comment({json.dumps(f'READOUT: {desc}')})")
 
             script_lines.append("")
 
